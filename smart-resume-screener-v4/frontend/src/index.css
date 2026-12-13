@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Play', sans-serif;
+}
+
+body {
+  background-color: #050505;
+  color: #f4f4f5;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.14), transparent 34%),
+    radial-gradient(circle at 85% 88%, rgba(190, 18, 60, 0.11), transparent 36%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+  background-attachment: fixed;
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(0%); opacity: 0.25; }
+  50% { transform: translateY(182px); opacity: 1; }
+  100% { transform: translateY(0%); opacity: 0.25; }
+}
+
+@keyframes radarSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  75% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-scan-line { animation: scanLine 2.1s ease-in-out infinite; }
+.animate-radar-spin { animation: radarSpin 2.6s linear infinite; }
+.animate-fade-up { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-pulse-ring { animation: pulseRing 1.7s ease-out infinite; }
+.animate-toast-in { animation: toastIn 0.25s ease-out forwards; }
+.gauge-circle { transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.noir-card {
+  background: rgba(12, 12, 14, 0.88);
+  border: 1px solid rgba(225, 29, 72, 0.22);
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.noir-card:hover {
+  border-color: rgba(225, 29, 72, 0.48);
+  box-shadow: 0 0 32px rgba(225, 29, 72, 0.14);
+}
+
+.glow-red {
+  box-shadow: 0 0 22px rgba(225, 29, 72, 0.45);
+}
+
+@media print {
+  aside, .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+}
