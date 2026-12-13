@@ -157,6 +157,13 @@ Open **`http://localhost:5173`** in your browser.
 - [ ] **Dockerized Deployment** — One-command `docker-compose.yml` + Vercel / Render live demo
 
 ---
+## Live Deployment
+
+* **Live App (Vercel):** [https://careerlens-ai-xi.vercel.app](https://careerlens-ai-xi.vercel.app)
+* **Backend API:** Deployed on Render (FastAPI + Python 3.11)
+* **Database:** Neon PostgreSQL
+
+---
 
 ## 👤 Author
 
